@@ -86,10 +86,11 @@ export default function Home() {
 
   useEffect(() => {
     if (!workspaceReady) return;
-    if (user && supabase) {
+    const client = supabase;
+    if (user && client) {
       setSyncMessage("Saving to your account…");
       const timeout = window.setTimeout(async () => {
-        const { error } = await supabase.from("user_workspaces").upsert({
+        const { error } = await client.from("user_workspaces").upsert({
           user_id: user.id, tasks, notes, updated_at: new Date().toISOString(),
         }, { onConflict: "user_id" });
         setSyncMessage(error ? "Cloud sync failed. Please check your Supabase setup." : "All changes synced");
